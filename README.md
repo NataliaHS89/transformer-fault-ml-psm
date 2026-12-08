@@ -35,6 +35,13 @@ Transformer Fault Dataset (Kaggle, programmer3), lisensi CC0. 9.076 sampel, 48 f
 ![Confusion matrix S4](result/cm_S4.png)
 ![SHAP S4](result/shap_S4.png)
 
+## Implikasi untuk Manajemen Keselamatan Proses (PSM)
+- **Integritas aset:** pemantauan suhu, kelembapan, getaran, dan akustik berfungsi sebagai barrier deteksi dini untuk inspeksi dan perawatan berbasis kondisi.
+- **Pilihan sensor menentukan kelas yang terlihat:** recall Mechanical Fault naik dari sekitar 0,55 menjadi sekitar 0,99 setelah sensor akustik/getaran ditambahkan.
+- **Termal saja tidak cukup:** Thermal Overheating terdeteksi baik (recall sekitar 0,97), tetapi Mechanical Fault, Insulation Degradation, dan Partial Discharge lemah.
+- **Dari lagging ke leading:** model klasifikasi dapat memberi peringatan sebelum kegagalan berkembang menjadi kejadian yang merugikan.
+- **Keterbatasan:** data publik kemungkinan sintetis dan belum divalidasi dengan data lapangan, jadi hasil tidak boleh diklaim berlaku di lapangan.
+
 ## Keterbatasan
 Data publik kemungkinan sintetis; belum divalidasi dengan data lapangan PLN. Setiap sampel hanya memiliki satu label gangguan. Uji-t pada validasi silang berulang bersifat indikatif karena skor antar-lipatan tidak independen penuh.
 
