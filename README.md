@@ -37,7 +37,7 @@ Menguji apakah fitur berbasis fisika (model termal, penuaan isolasi) dan sensor 
 
 Recall per kelas (Logistic Regression):
 
-| Kelas | Tanpa sensor akustik | Dengan sensor akustik (S4) |
+| Kelas | S3 (termal + listrik + fisika) | S4 (semua sensor) |
 |---|---|---|
 | Arcing Fault | 0,790 | 0,959 |
 | Insulation Degradation | 0,598 | 0,921 |
