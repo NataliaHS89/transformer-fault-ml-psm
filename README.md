@@ -2,7 +2,7 @@
 
 Tugas pengganti UAS, S2 Teknik FTUI (Manajemen Keselamatan Proses). Tanggal: 20 Desember 2026.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NataliaHS89/dga-transformer-ml/blob/main/notebooks/01_transformer_fault_hybrid.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NataliaHS89/transformer-fault-ml-psm/blob/main/notebooks/01_transformer_fault_hybrid.ipynb)
 
 ## Latar Belakang Keselamatan Proses
 Trafo daya adalah aset kritis. Kegagalan yang tidak terdeteksi dini dapat menyebabkan gangguan pasokan, kerusakan peralatan, dan bahaya kebakaran. Dalam kerangka manajemen keselamatan proses, pemantauan kondisi trafo berfungsi sebagai barrier deteksi dini yang mendukung integritas aset (mechanical integrity). Model prediksi mengubah informasi yang biasanya baru muncul setelah kegagalan terjadi (indikator lagging) menjadi peringatan dini (indikator leading).
