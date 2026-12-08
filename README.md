@@ -1,29 +1,44 @@
-# Klasifikasi Gangguan Trafo: ML + Fitur First-Principle
+# Klasifikasi Gangguan Trafo Daya: Machine Learning, Fitur Berbasis Fisika, dan Implikasi Keselamatan Proses
 
-Tugas pengganti UAS, S2 Teknik FTUI (MKP), 16 Desember 2026.
+Tugas pengganti UAS, S2 Teknik FTUI (Manajemen Keselamatan Proses). Tanggal: 20 Desember 2026.
+
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NataliaHS89/dga-transformer-ml/blob/main/01_dga_hybrid.ipynb)
+
+## Latar Belakang Keselamatan Proses
+Trafo daya adalah aset kritis. Kegagalan yang tidak terdeteksi dini dapat menyebabkan gangguan pasokan, kerusakan peralatan, dan bahaya kebakaran. Dalam kerangka manajemen keselamatan proses, pemantauan kondisi trafo berfungsi sebagai barrier deteksi dini yang mendukung integritas aset (mechanical integrity). Model prediksi mengubah informasi yang biasanya baru muncul setelah kegagalan terjadi (indikator lagging) menjadi peringatan dini (indikator leading).
 
 ## Tujuan
 Menguji apakah fitur berbasis fisika (model termal, penuaan isolasi) dan sensor akustik meningkatkan deteksi gangguan trafo.
 
 ## Data
-Transformer Fault Dataset (Kaggle, programmer3), lisensi CC0. 9.076 sampel, 48 fitur, 6 kelas seimbang (Normal, Partial Discharge, Insulation Degradation, Mechanical Fault, Arcing Fault, Thermal Overheating).
+- Sumber: Transformer Fault Dataset (Kaggle, `programmer3/transformer-fault-dataset`), lisensi CC0.
+- 9.076 sampel, 48 fitur numerik, tanpa nilai kosong.
+- Enam kelas hampir seimbang (sekitar 1.512 sampel per kelas): Normal, Partial Discharge, Insulation Degradation, Mechanical Fault, Arcing Fault, Thermal Overheating.
+- Kelompok fitur: akustik/getaran, termal/listrik, statistik sinyal, dan edge/jaringan (dipakai sebagai kontrol negatif).
+- Data diunduh otomatis lewat `kagglehub` di dalam notebook, jadi tidak perlu mengunggah berkas.
 
 ## Metode
-- Lima skenario fitur (S1-S5): fisika saja, termal+listrik, termal+listrik+fisika, semua sensor, semua sensor+fisika.
+- Lima skenario fitur:
+  - S1: fitur berbasis fisika saja.
+  - S2: termal + listrik.
+  - S3: termal + listrik + fisika.
+  - S4: semua sensor (akustik + statistik sinyal).
+  - S5: semua sensor + fisika.
 - Tiga model: Logistic Regression, Random Forest, XGBoost.
-- Evaluasi: 5-fold stratified CV (F1-macro), uji-t berpasangan pada CV berulang, SHAP.
-- Fitur first-principle: selisih suhu belitan-minyak, faktor percepatan penuaan isolasi (IEEE C57.91 / IEC 60076-7), indikator rugi tembaga, dan indikator kelembapan-suhu.
+- Evaluasi: 5-fold stratified cross-validation (F1-macro), uji-t berpasangan pada validasi silang berulang, dan SHAP untuk interpretasi.
+- Fitur berbasis fisika: selisih suhu belitan-minyak, faktor percepatan penuaan isolasi (mengacu IEEE C57.91 / IEC 60076-7), indikator rugi tembaga (I²), dan indikator kelembapan-suhu.
+- Catatan: fitur fisika di sini adalah masukan untuk model ML, bukan model fisika yang berdiri sendiri.
 
-## Hasil utama
-- Fitur fisika tidak meningkatkan F1 (selisih -0,0007 hingga -0,0023; ukuran efek dapat diabaikan).
-- Sensor akustik dan sinyal menaikkan F1-macro dari sekitar 0,72 ke sekitar 0,96 (p < 0,0001).
-- Fitur akustik sendirian mencapai F1 0,809; termal+listrik 0,717; edge/jaringan 0,155 (kontrol negatif, mendekati tebakan acak).
-- Recall Mechanical Fault naik dari 0,550 menjadi 0,987 (LogReg) saat sensor akustik ditambahkan.
-- Fitur terpenting (SHAP, skenario S4): vibration_level_mm_s, oil_temperature_c, winding_temperature_c, oil_moisture_ppm.
+## Hasil Utama
+- Fitur fisika tidak meningkatkan F1-macro (selisih sekitar -0,0007 hingga -0,0023; ukuran efek dapat diabaikan).
+- Sensor akustik dan sinyal menaikkan F1-macro dari sekitar 0,72 menjadi sekitar 0,96 (p < 0,0001).
+- Fitur akustik saja mencapai F1 sekitar 0,81. Fitur termal + listrik sekitar 0,72. Fitur edge/jaringan sekitar 0,16 (mendekati tebakan acak, sesuai fungsinya sebagai kontrol negatif).
+- Fitur terpenting (SHAP, skenario S4): `vibration_level_mm_s`, `oil_temperature_c`, `winding_temperature_c`, `oil_moisture_ppm`.
 
-| Kelas | Recall S3 (LogReg) | Recall S4 (LogReg) |
+Recall per kelas (Logistic Regression):
+
+| Kelas | Tanpa sensor akustik | Dengan sensor akustik (S4) |
 |---|---|---|
 | Arcing Fault | 0,790 | 0,959 |
 | Insulation Degradation | 0,598 | 0,921 |
@@ -40,14 +55,24 @@ Transformer Fault Dataset (Kaggle, programmer3), lisensi CC0. 9.076 sampel, 48 f
 - **Pilihan sensor menentukan kelas yang terlihat:** recall Mechanical Fault naik dari sekitar 0,55 menjadi sekitar 0,99 setelah sensor akustik/getaran ditambahkan.
 - **Termal saja tidak cukup:** Thermal Overheating terdeteksi baik (recall sekitar 0,97), tetapi Mechanical Fault, Insulation Degradation, dan Partial Discharge lemah.
 - **Dari lagging ke leading:** model klasifikasi dapat memberi peringatan sebelum kegagalan berkembang menjadi kejadian yang merugikan.
-- **Keterbatasan:** data publik kemungkinan sintetis dan belum divalidasi dengan data lapangan, jadi hasil tidak boleh diklaim berlaku di lapangan.
+- **Interpretabilitas:** SHAP menunjukkan variabel mana yang mendorong prediksi, sehingga hasil dapat ditinjau oleh insinyur dan tidak diterima begitu saja.
 
 ## Keterbatasan
-Data publik kemungkinan sintetis; belum divalidasi dengan data lapangan PLN. Setiap sampel hanya memiliki satu label gangguan. Uji-t pada validasi silang berulang bersifat indikatif karena skor antar-lipatan tidak independen penuh.
+- Data publik kemungkinan bersifat sintetis (kelas hampir seimbang sempurna, kolom edge/jaringan yang tidak berkaitan dengan fisika trafo) dan belum divalidasi dengan data lapangan PLN. Hasil tidak boleh diklaim berlaku pada trafo di lapangan.
+- Setiap sampel hanya memiliki satu label gangguan.
+- Uji-t pada validasi silang berulang bersifat indikatif karena skor antar-lipatan tidak sepenuhnya independen.
+- Fitur fisika yang dipakai sederhana (suhu belitan dipakai sebagai pendekatan suhu titik panas) dan tidak menggantikan model termal penuh.
+- Nilai `oil_moisture_ppm` memiliki minimum 0, yang tidak realistis secara fisik dan perlu diperiksa pada data lapangan.
 
-## Struktur repo
-- `01_dga_hybrid.ipynb`: notebook utama
-- `result/`: tabel hasil (CSV), gambar, dan `requirements.txt`
+## Struktur Repositori
+- `notebooks/01_transformer_fault_hybrid.ipynb`: notebook utama (dapat dijalankan dari atas ke bawah di Google Colab).
+- `result/`: gambar (confusion matrix, SHAP) dan tabel hasil (`hasil_cv_semua_skenario.csv`, `recall_per_kelas.csv`, `uji_berpasangan.csv`).
+- `requirements.txt`: daftar dependensi.
 
-## Cara menjalankan
-Klik tombol Colab di atas, lalu Runtime > Run all. Dependensi ada di `result/requirements.txt`.
+## Cara Menjalankan
+1. Klik tombol **Open In Colab** di bagian atas.
+2. Pilih **Runtime > Run all**. Data diunduh otomatis dari Kaggle, tanpa path lokal.
+3. Untuk menjalankan di lingkungan lokal, instal dependensi dengan `pip install -r requirements.txt`.
+
+## Lisensi Data
+Dataset: CC0 (domain publik) dari Kaggle, `programmer3/transformer-fault-dataset`.
