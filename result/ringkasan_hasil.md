@@ -1,6 +1,6 @@
 # Ringkasan Hasil (dibuat otomatis oleh notebook)
 
-Sumber data: berkas lokal (../data/Smart_Grid_Transformer_Fault_Dataset.csv)  
+Sumber data: GitHub (folder data/)  
 Ukuran data: 9076 sampel, 48 fitur, 6 kelas
 
 ## F1-macro 5-fold CV per skenario
@@ -8,9 +8,9 @@ Ukuran data: 9076 sampel, 48 fitur, 6 kelas
 | Kode | Skenario | LogReg | RF | XGB |
 |---|---|---|---|---|
 | S0 | Edge/jaringan (kontrol negatif) | 0.1552 | 0.1579 | 0.1566 |
-| S1 | Fisika saja | 0.6789 | 0.6683 | 0.6561 |
+| S1 | Fisika saja | 0.6788 | 0.6684 | 0.6561 |
 | S2 | Termal+listrik | 0.7173 | 0.7061 | 0.6979 |
-| S3 | Termal+listrik+fisika | 0.7150 | 0.7029 | 0.6973 |
+| S3 | Termal+listrik+fisika | 0.7150 | 0.7039 | 0.6973 |
 | S4 | Termal+listrik+akustik+sinyal | 0.9581 | 0.9563 | 0.9539 |
 | S5 | S4+fisika | 0.9574 | 0.9549 | 0.9543 |
 | S6 | Akustik+sinyal saja | 0.8113 | 0.8118 | 0.7994 |
@@ -45,7 +45,7 @@ Model terbaik: **LogReg**, 5-fold CV F1-macro = 0.9611 ± 0.0024
 | S2 -> S3 | menambah fisika ke termal | 0.7164 | 0.7145 | -0.0020 | -0.0046 | 0.0007 | 0.0037 | 0.1323 | Tidak |
 | S4 -> S5 | menambah fisika ke sensor lengkap | 0.9585 | 0.9580 | -0.0004 | -0.0015 | 0.0006 | 0.0625 | 0.3689 | Tidak |
 | S2 -> S4 | menambah akustik+sinyal ke termal | 0.7164 | 0.9585 | 0.2420 | 0.2299 | 0.2541 | 0.0000 | 0.0000 | Ya |
-| S6 -> S4 | menambah termal ke akustik+sinyal | 0.8124 | 0.9585 | 0.1460 | 0.1363 | 0.1557 | 0.0000 | 0.0000 | Ya |
+| S6 -> S4 | menambah termal ke akustik+sinyal | 0.8125 | 0.9585 | 0.1460 | 0.1363 | 0.1556 | 0.0000 | 0.0000 | Ya |
 
 ## Learning curve S2 vs S3
 
@@ -58,13 +58,13 @@ Model terbaik: **LogReg**, 5-fold CV F1-macro = 0.9611 ± 0.0024
 | LogReg | 100 | 0.7149 | 0.7149 | -0.0001 | 0.0024 | 0.9288 |
 | LogReg | 250 | 0.7241 | 0.7239 | -0.0002 | 0.0027 | 0.7917 |
 | LogReg | 500 | 0.7282 | 0.7274 | -0.0008 | 0.0019 | 0.1305 |
-| RF | 5 | 0.6047 | 0.5859 | -0.0188 | 0.0230 | 0.0068 |
+| RF | 5 | 0.6047 | 0.5858 | -0.0189 | 0.0230 | 0.0066 |
 | RF | 10 | 0.6349 | 0.6159 | -0.0190 | 0.0143 | 0.0002 |
 | RF | 20 | 0.6795 | 0.6629 | -0.0166 | 0.0065 | 0.0000 |
-| RF | 50 | 0.7001 | 0.6894 | -0.0107 | 0.0048 | 0.0000 |
-| RF | 100 | 0.7108 | 0.7017 | -0.0090 | 0.0066 | 0.0001 |
-| RF | 250 | 0.7140 | 0.7095 | -0.0045 | 0.0045 | 0.0017 |
-| RF | 500 | 0.7152 | 0.7149 | -0.0003 | 0.0045 | 0.8054 |
+| RF | 50 | 0.7001 | 0.6895 | -0.0105 | 0.0047 | 0.0000 |
+| RF | 100 | 0.7108 | 0.7018 | -0.0090 | 0.0066 | 0.0001 |
+| RF | 250 | 0.7140 | 0.7102 | -0.0038 | 0.0046 | 0.0059 |
+| RF | 500 | 0.7152 | 0.7140 | -0.0011 | 0.0039 | 0.2907 |
 
 ## Deteksi anomali PCA tanpa label (% alarm), statistik SPE dan Hotelling T2
 

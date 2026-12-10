@@ -39,8 +39,8 @@ unbal_x_thd,2804.262434980278,0.0,Fisika
 mfcc_03,2742.5831612060138,0.0,Akustik
 acoustic_pressure_db,2559.553002338206,0.0,Akustik
 insulation_resistance_mohm,2554.241516841715,0.0,Termal/listrik
-log_ins_res,2456.3117039295125,0.0,Fisika
-aging_factor,2101.135713836534,0.0,Fisika
+log_ins_res,2456.3117039271337,0.0,Fisika
+aging_factor,2101.135713836533,0.0,Fisika
 mfcc_01,2033.4745751395792,0.0,Akustik
 apparent_power,1674.883547540232,0.0,Fisika
 load_current_a,1604.9018308289214,0.0,Termal/listrik
@@ -51,10 +51,10 @@ signal_mean,514.6443125576275,0.0,Statistik sinyal
 dT_wind_oil,508.1467633048505,0.0,Fisika
 humidity_pct,498.10992604783945,0.0,Termal/listrik
 ambient_temperature_c,421.03254123562914,0.0,Termal/listrik
-input_voltage_v,276.36558816731633,5.707283972709967e-276,Termal/listrik
-dT_per_I2,97.60486675406139,1.6060331777461513e-100,Fisika
-bandwidth_usage_mbps,1.1240187894375946,0.3450433129207777,Edge (kontrol negatif)
-cpu_utilization_pct,0.8191511327904402,0.5357487313098694,Edge (kontrol negatif)
-packet_loss_pct,0.6741455620603769,0.6430424129233778,Edge (kontrol negatif)
-memory_consumption_mb,0.32572809662137353,0.8977492748634696,Edge (kontrol negatif)
-edge_latency_ms,0.28961437240721105,0.9189694761602965,Edge (kontrol negatif)
+input_voltage_v,276.36558816731633,5.70728397273023e-276,Termal/listrik
+dT_per_I2,97.60486675406139,1.606033177750761e-100,Fisika
+bandwidth_usage_mbps,1.1240187894375946,0.3450433129217505,Edge (kontrol negatif)
+cpu_utilization_pct,0.8191511327904402,0.5357487313087358,Edge (kontrol negatif)
+packet_loss_pct,0.6741455620603769,0.6430424129225232,Edge (kontrol negatif)
+memory_consumption_mb,0.32572809662137353,0.89774927486332,Edge (kontrol negatif)
+edge_latency_ms,0.28961437240721105,0.9189694761600559,Edge (kontrol negatif)
