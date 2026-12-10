@@ -1,0 +1,4 @@
+Model,Hyperparameter terbaik,F1 CV (data latih),F1 data uji
+LogReg,{'logisticregression__C': 0.1},0.9595,0.9575
+RF,"{'n_estimators': 200, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'max_depth': 20}",0.9546,0.9563
+XGB,"{'subsample': 0.7, 'n_estimators': 600, 'max_depth': 5, 'learning_rate': 0.03, 'colsample_bytree': 0.8}",0.957,0.9586

@@ -1,0 +1,5 @@
+Model,Perlakuan,mean,std
+LogReg,Dengan pembuangan outlier,0.9574,0.0038
+LogReg,Tanpa pembuangan,0.9581,0.0033
+XGB,Dengan pembuangan outlier,0.9539,0.0025
+XGB,Tanpa pembuangan,0.9539,0.0025
