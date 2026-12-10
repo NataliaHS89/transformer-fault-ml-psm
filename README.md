@@ -7,7 +7,7 @@ Program Studi Manajemen Keselamatan Proses, Departemen Teknik Kimia, Fakultas Te
 
 | | |
 |---|---|
-| Nama | Natalia |
+| Nama | Natalia HS |
 | NPM | 2506564235 |
 | Dosen | Ir. Riezqa Andika, S.T., Ph.D. |
 | Pendekatan | *Machine Learning* (*supervised*: klasifikasi; *unsupervised*: deteksi anomali PCA) + fitur berbasis fisika |
