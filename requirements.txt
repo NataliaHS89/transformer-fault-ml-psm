@@ -1,0 +1,10 @@
+# Versi paket yang dipakai saat notebook dijalankan di Google Colab (10 Desember 2026).
+# Pasang dengan: pip install -r requirements.txt
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+xgboost==3.4.1
+shap==0.54.1
+matplotlib==3.10.0
+kagglehub          # hanya cadangan bila data tidak terbaca dari folder data/
