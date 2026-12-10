@@ -1,5 +1,0 @@
-Perbandingan,Arti,F1 awal,F1 akhir,Selisih,CI95 bawah,CI95 atas,p (uji-t biasa),p (terkoreksi),Signifikan (terkoreksi)?
-S2 -> S3,menambah fisika ke termal,0.7164,0.7145,-0.002,-0.0046,0.0007,0.0037,0.1323,Tidak
-S4 -> S5,menambah fisika ke sensor lengkap,0.9585,0.958,-0.0004,-0.0015,0.0006,0.0625,0.3689,Tidak
-S2 -> S4,menambah akustik+sinyal ke termal,0.7164,0.9585,0.242,0.2299,0.2541,0.0,0.0,Ya
-S6 -> S4,menambah termal ke akustik+sinyal,0.8125,0.9585,0.146,0.1363,0.1556,0.0,0.0,Ya
