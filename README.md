@@ -76,7 +76,7 @@ Tidak semua materi diterapkan. Pemilihan metode disesuaikan dengan karakter data
 
 | Week | Materi | Penerapan | Keterangan |
 |---|---|---|---|
-| 1 | Pengantar Python | Diterapkan | Seluruh alur kerja (pandas, numpy, fungsi, perulangan, visualisasi) |
+| 1 | Pengantar Python | Diterapkan | Digunakan pada keseluruhan alur kerja pemrograman, meliputi pandas, numpy, pembuatan fungsi, perulangan (looping), serta visualisasi data. |
 | 2 | Analisis risiko Monte Carlo | Tidak diterapkan | Monte Carlo memerlukan distribusi peluang variabel masukan dan model konsekuensi; dataset tidak menyediakan frekuensi kejadian maupun data konsekuensi |
 | 3 | Pengantar *machine learning* | Diterapkan | *Supervised* dan *unsupervised learning*, *train-test split*, *cross-validation*, standardisasi |
 | 4 | Klasifikasi | Diterapkan (inti) | Logistic Regression, Random Forest, XGBoost, *confusion matrix*, F1-macro, seleksi fitur, optimasi *hyperparameter* |
