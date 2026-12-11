@@ -45,19 +45,19 @@ flowchart LR
 - Kelompok fitur: termal/listrik (10), akustik/getaran (24), statistik sinyal (9), *edge*/jaringan (5, dipakai sebagai **kontrol negatif**).
 
 ## 4. Metode
-| Tahap | Isi | Materi kuliah |
+| Tahap | Isi | Keterangan |
 |---|---|---|
-| Pemeriksaan & EDA | nilai kosong, duplikat, distribusi kelas, boxplot, matriks korelasi | Week 4–5 |
+| Pemeriksaan & EDA | nilai kosong, duplikat, distribusi kelas, boxplot, matriks korelasi | 
 | Rekayasa fitur fisika | ΔT, faktor penuaan isolasi (F<sub>AA</sub>, IEEE Std C57.91-2011), I², interaksi kadar air–suhu | *first principle* sebagai fitur |
-| Seleksi fitur | ANOVA F + `SelectKBest` di dalam *pipeline* | Week 4–5 |
-| *Preprocessing* | standardisasi; deteksi *outlier* PCA per kelas (hanya pada data latih) | Week 3, 7 |
-| Skenario sensor | S0–S6 × LogReg / Random Forest / XGBoost, 5-fold *stratified* CV | Week 3–5 |
-| Optimasi *hyperparameter* | `GridSearchCV` / `RandomizedSearchCV` pada data latih, evaluasi sekali pada data uji | Week 4–5 |
+| Seleksi fitur | ANOVA F + `SelectKBest` di dalam *pipeline* | 
+| *Preprocessing* | standardisasi; deteksi *outlier* PCA per kelas (hanya pada data latih) | 
+| Skenario sensor | S0–S6 × LogReg / Random Forest / XGBoost, 5-fold *stratified* CV | 
+| Optimasi *hyperparameter* | `GridSearchCV` / `RandomizedSearchCV` pada data latih, evaluasi sekali pada data uji | 
 | Analisis keselamatan | *missed detection* (gangguan → Normal) dan *false alarm* | PSM |
-| Uji statistik | *corrected resampled t-test* (Nadeau & Bengio, 2003) | — |
-| *Learning curve* | S2 vs S3 pada 5–500 sampel per kelas | — |
-| Deteksi anomali tanpa label | PCA dilatih hanya dengan data Normal; statistik SPE (*reconstruction error*) dan Hotelling T², ambang rata-rata + 3 SD | Week 7 |
-| Interpretasi | SHAP global dan per kelas | — |
+| Uji statistik | *corrected resampled t-test* (Nadeau & Bengio, 2003) | 
+| *Learning curve* | S2 vs S3 pada 5–500 sampel per kelas | 
+| Deteksi anomali tanpa label | PCA dilatih hanya dengan data Normal; statistik SPE (*reconstruction error*) dan Hotelling T², ambang rata-rata + 3 SD | 
+| Interpretasi | SHAP global dan per kelas | 
 
 Skenario fitur:
 
