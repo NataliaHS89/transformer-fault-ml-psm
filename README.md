@@ -71,18 +71,18 @@ Skenario fitur:
 | S5 | S4 + fisika |
 | S6 | akustik + statistik sinyal saja |
 
-### Keterkaitan dengan materi kuliah
-Tidak semua materi diterapkan. Pemilihan metode disesuaikan dengan karakter data: target berupa kategori (enam kondisi trafo) dan data tidak memiliki dimensi waktu.
+### Lingkup Metode Analisis
+Tidak semua pendekatan pemodelan digunakan dalam proyek ini. Pemilihan metode didasarkan pada struktur data yang memiliki variabel target kategorikal (enam kondisi trafo) dan bersifat statis (tanpa dimensi waktu):
 
-| Week | Materi | Penerapan | Keterangan |
-|---|---|---|---|
-| 1 | Pengantar Python | Diterapkan | Digunakan pada keseluruhan alur kerja pemrograman, meliputi pandas, numpy, pembuatan fungsi, perulangan (looping), serta visualisasi data. |
-| 2 | Analisis risiko Monte Carlo | Tidak diterapkan | Metode Monte Carlo membutuhkan distribusi probabilitas variabel input serta model konsekuensi, sedangkan dataset yang tersedia tidak memuat data frekuensi kejadian maupun dampaknya. |
-| 3 | Pengantar *machine learning* | Diterapkan | Mencakup penerapan *supervised* dan *unsupervised learning*, pembagian data (*train-test split*), validasi silang (*cross-validation*), serta proses standardisasi fitur. |
-| 4 | Klasifikasi | Diterapkan (inti) | Menggunakan algoritma *Logistic Regression, Random Forest,* dan *XGBoost*, yang dievaluasi dengan *confusion matrix* dan F1-macro, serta didukung seleksi fitur, dan optimasi *hyperparameter* |
-| 5 | Regresi | Sebagian | Model regresi tidak relevan karena variabel target bersifat kategorikal; namun, tahapan kerja pada minggu ke-5 (seleksi fitur berbasis korelasi, optimasi *hyperparameter*, dan *cross-validation*) tetap diadopsi. |
-| 6 | Analisis deret waktu | Tidak diterapkan | Dataset tidak memiliki informasi waktu (*timestamp*), sehingga mengasumsikan urutan baris data sebagai urutan kronologis akan menghasilkan analisis yang keliru. |
-| 7 | Deteksi anomali | Diterapkan dan diperluas | Meliputi identifikasi *outlier* menggunakan PCA pada tahap prapemrosesan (*preprocessing*) serta deteksi anomali berbasis data kondisi Normal, dengan mengombinasikan metrik SPE dan Hotelling T² |
+| Pendekatan | Penerapan | Keterangan |
+|---|---|---|
+| Pengolahan Data & Pemrograman Python | Diterapkan | Digunakan pada keseluruhan alur kerja pemrograman, meliputi pandas, numpy, pembuatan fungsi, perulangan (looping), serta visualisasi data. |
+| Analisis risiko Monte Carlo | Tidak diterapkan | Metode Monte Carlo membutuhkan distribusi probabilitas variabel input serta model konsekuensi, sedangkan dataset yang tersedia tidak memuat data frekuensi kejadian maupun dampaknya. |
+| Alur Kerja *Machine Learning* | Diterapkan | Mencakup penerapan *supervised* dan *unsupervised learning*, pembagian data (*train-test split*), validasi silang (*cross-validation*), serta proses standardisasi fitur. |
+| Pemodelan Klasifikasi | Diterapkan (inti) | Menggunakan algoritma *Logistic Regression, Random Forest,* dan *XGBoost*, yang dievaluasi dengan *confusion matrix* dan F1-macro, serta didukung seleksi fitur, dan optimasi *hyperparameter* |
+| Pemodelan Regresi | Sebagian | Model regresi tidak relevan karena variabel target bersifat kategorikal; namun, tahapan kerja pada minggu ke-5 (seleksi fitur berbasis korelasi, optimasi *hyperparameter*, dan *cross-validation*) tetap diadopsi. |
+| Analisis deret waktu (*time series*) | Tidak diterapkan | Dataset tidak memiliki informasi waktu (*timestamp*), sehingga mengasumsikan urutan baris data sebagai urutan kronologis akan menghasilkan analisis yang keliru. |
+| Deteksi anomali (*Anomaly Detection*) | Diterapkan dan diperluas | Meliputi identifikasi *outlier* menggunakan PCA pada tahap prapemrosesan (*preprocessing*) serta deteksi anomali berbasis data kondisi Normal, dengan mengombinasikan metrik SPE dan Hotelling T² |
 
 ## 5. Hasil Utama
 > Angka diambil dari `result/ringkasan_hasil.md` yang dibuat otomatis oleh notebook.
